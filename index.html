@@ -1,0 +1,1518 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Lina Todorova (@dr.t_explains) | Triple Board-Certified Physician</title>
+  <meta
+    name="description"
+    content="Dr. Lina Todorova (@dr.t_explains) is a Triple Board-Certified Physician in Internal Medicine, Hematology, and Medical Oncology translating complex medicine into clear, evidence-based education."
+  />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Dr. Lina Todorova (@dr.t_explains) | Evidence-Based Medical Education" />
+  <meta
+    property="og:description"
+    content="Triple Board-Certified in Internal Medicine, Hematology, and Medical Oncology. Clear, evidence-based education, speaking, and media commentary."
+  />
+  <meta property="og:type" content="website" />
+
+  <!-- Structured Data (Schema.org) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Physician",
+      "name": "Dr. Lina Todorova",
+      "alternateName": "@dr.t_explains",
+      "description": "Triple Board-Certified Physician in Internal Medicine, Hematology, and Medical Oncology sharing clear, evidence-based medical education.",
+      "medicalSpecialty": [
+        "InternalMedicine",
+        "Hematology",
+        "Oncology"
+      ],
+      "sameAs": [
+        "https://www.instagram.com/dr.t_explains/"
+      ]
+    }
+  </script>
+
+  <!-- Fonts: Playfair Display (Authoritative Editorial Headings) + Inter (Clean Readability) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            slatebrand: {
+              DEFAULT: '#1E293B',
+              deep: '#0F172A',
+              muted: '#475569',
+              soft: '#64748B'
+            },
+            alabaster: {
+              DEFAULT: '#FAF9F6',
+              warm: '#F3F1EB',
+              border: '#E5E2D9'
+            },
+            tealaccent: {
+              DEFAULT: '#0D9488',
+              dark: '#0F766E',
+              light: '#14B8A6',
+              tint: '#CCFBF1',
+              wash: '#F0FDFA'
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', '-apple-system', 'sans-serif']
+          },
+          boxShadow: {
+            editorial: '0 24px 48px -24px rgba(30, 41, 59, 0.16)',
+            card: '0 8px 24px -12px rgba(30, 41, 59, 0.08)',
+            pill: '0 12px 28px -8px rgba(15, 23, 42, 0.18)'
+          },
+          transitionTimingFunction: {
+            editorial: 'cubic-bezier(0.16, 1, 0.3, 1)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html,
+    body {
+      overflow-x: hidden;
+      background-color: #FAF9F6;
+      color: #1E293B;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Editorial subtle paper grain / hairline rule */
+    .editorial-rule {
+      background-image: linear-gradient(to right, rgba(30, 41, 59, 0.14), rgba(30, 41, 59, 0.04));
+      height: 1px;
+    }
+
+    /* Smooth accordion panel transitions */
+    .topic-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .topic-card[data-expanded="true"] .topic-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .topic-panel-inner {
+      overflow: hidden;
+    }
+
+    .topic-chevron {
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .topic-card[data-expanded="true"] .topic-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Weighted interactive states isolated for fine pointers */
+    @media (hover: hover) and (pointer: fine) {
+      .weighted-card {
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+          box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+          border-color 0.25s ease;
+      }
+      .weighted-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 20px 40px -20px rgba(30, 41, 59, 0.16);
+        border-color: rgba(13, 148, 136, 0.45);
+      }
+      .weighted-btn {
+        transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1),
+          background-color 0.2s ease,
+          border-color 0.2s ease,
+          box-shadow 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .weighted-btn:hover {
+        transform: translateY(-1px);
+      }
+    }
+
+    /* Respect reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .topic-panel,
+      .topic-chevron,
+      .weighted-card,
+      .weighted-btn,
+      .reveal-item {
+        transition: none !important;
+        transform: none !important;
+      }
+    }
+
+    /* Scroll reveal baseline */
+    .reveal-item {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal-item.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Portrait fallback gradient pattern */
+    .portrait-backdrop {
+      background:
+        radial-gradient(circle at 22% 18%, rgba(13, 148, 136, 0.14), transparent 52%),
+        radial-gradient(circle at 82% 80%, rgba(30, 41, 59, 0.10), transparent 58%),
+        linear-gradient(160deg, #F3F6F6 0%, #E7EFEF 48%, #F8F7F2 100%);
+    }
+  </style>
+</head>
+<body class="font-sans text-slatebrand bg-alabaster selection:bg-tealaccent/20 selection:text-slatebrand-deep">
+  <!-- Skip Link -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded-lg focus:bg-slatebrand focus:px-4 focus:py-3 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Top Editorial Header / Navigation -->
+  <header
+    id="site-header"
+    class="sticky top-0 z-40 w-full border-b border-alabaster-border/80 bg-alabaster/90 backdrop-blur-md transition-shadow duration-300"
+  >
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
+      <!-- Brand Identity -->
+      <a
+        href="#top"
+        class="group inline-flex min-h-[44px] items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent focus-visible:ring-offset-2 rounded-lg pr-2"
+      >
+        <span
+          class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-slatebrand text-white font-display text-lg font-semibold tracking-tight shadow-sm group-hover:bg-tealaccent transition-colors"
+          aria-hidden="true"
+        >
+          LT
+        </span>
+        <span class="flex flex-col leading-tight">
+          <span class="font-display text-base sm:text-lg font-semibold tracking-tight text-slatebrand">
+            Dr. Lina Todorova
+          </span>
+          <span class="text-xs font-medium tracking-wide text-tealaccent-dark">
+            @dr.t_explains
+          </span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="Primary Navigation" class="hidden lg:flex items-center gap-1">
+        <a
+          href="#about"
+          class="inline-flex min-h-[44px] items-center px-3.5 py-2 text-sm font-medium text-slatebrand-muted hover:text-slatebrand transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+        >
+          Credentials &amp; Mission
+        </a>
+        <a
+          href="#topics"
+          class="inline-flex min-h-[44px] items-center px-3.5 py-2 text-sm font-medium text-slatebrand-muted hover:text-slatebrand transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+        >
+          Featured Topics
+        </a>
+        <a
+          href="#collaborations"
+          class="inline-flex min-h-[44px] items-center px-3.5 py-2 text-sm font-medium text-slatebrand-muted hover:text-slatebrand transition-colors rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+        >
+          Speaking &amp; Media
+        </a>
+        <a
+          href="#contact"
+          class="ml-3 weighted-btn inline-flex min-h-[44px] items-center gap-2 rounded-full bg-slatebrand px-5 py-2.5 text-sm font-semibold text-white hover:bg-tealaccent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent focus-visible:ring-offset-2"
+        >
+          Inquiries
+          <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path
+              fill-rule="evenodd"
+              d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+              clip-rule="evenodd"
+            />
+          </svg>
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Trigger (44x44px min touch target) -->
+      <button
+        id="mobile-menu-open"
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-alabaster-border bg-white text-slatebrand shadow-sm lg:hidden focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-drawer"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Slide-Over Navigation Drawer -->
+  <div
+    id="mobile-drawer"
+    class="fixed inset-0 z-50 hidden lg:hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="mobile-drawer-title"
+  >
+    <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-slatebrand-deep/50 backdrop-blur-sm opacity-0 transition-opacity duration-300"></div>
+    <div
+      id="mobile-drawer-panel"
+      class="fixed inset-y-0 right-0 flex w-full max-w-xs flex-col bg-alabaster shadow-2xl translate-x-full transition-transform duration-300 ease-editorial"
+    >
+      <div class="flex items-center justify-between border-b border-alabaster-border px-5 py-4">
+        <div class="flex items-center gap-2.5">
+          <span class="flex h-9 w-9 items-center justify-center rounded-lg bg-slatebrand text-white font-display font-semibold">
+            LT
+          </span>
+          <div>
+            <p id="mobile-drawer-title" class="font-display text-base font-semibold text-slatebrand">
+              Dr. Lina Todorova
+            </p>
+            <p class="text-xs font-medium text-tealaccent-dark">@dr.t_explains</p>
+          </div>
+        </div>
+        <button
+          id="mobile-menu-close"
+          type="button"
+          class="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-alabaster-border bg-white text-slatebrand focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+          aria-label="Close navigation menu"
+        >
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav aria-label="Mobile Navigation" class="flex flex-1 flex-col gap-2 p-5">
+        <a
+          href="#about"
+          class="mobile-nav-link flex min-h-[48px] items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slatebrand hover:bg-white border border-transparent hover:border-alabaster-border"
+        >
+          <span>Credentials &amp; Mission</span>
+          <span class="text-slatebrand-soft" aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          href="#topics"
+          class="mobile-nav-link flex min-h-[48px] items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slatebrand hover:bg-white border border-transparent hover:border-alabaster-border"
+        >
+          <span>Featured Topics</span>
+          <span class="text-slatebrand-soft" aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          href="#collaborations"
+          class="mobile-nav-link flex min-h-[48px] items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slatebrand hover:bg-white border border-transparent hover:border-alabaster-border"
+        >
+          <span>Speaking &amp; Media</span>
+          <span class="text-slatebrand-soft" aria-hidden="true">&rarr;</span>
+        </a>
+        <a
+          href="#contact"
+          class="mobile-nav-link flex min-h-[48px] items-center justify-between rounded-xl px-4 py-3 text-base font-medium text-slatebrand hover:bg-white border border-transparent hover:border-alabaster-border"
+        >
+          <span>Speaking, Media &amp; Inquiries</span>
+          <span class="text-slatebrand-soft" aria-hidden="true">&rarr;</span>
+        </a>
+
+        <div class="mt-auto border-t border-alabaster-border pt-5 space-y-3">
+          <a
+            href="#contact"
+            class="mobile-nav-link flex min-h-[48px] w-full items-center justify-center rounded-full bg-tealaccent px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-tealaccent-dark"
+          >
+            Submit an Inquiry
+          </a>
+          <a
+            href="https://www.instagram.com/dr.t_explains/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-slatebrand/20 bg-white px-5 py-3 text-sm font-semibold text-slatebrand hover:border-tealaccent"
+          >
+            Watch on @dr.t_explains
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="relative overflow-hidden border-b border-alabaster-border/80 bg-alabaster">
+      <!-- Subtle architectural background accent -->
+      <div
+        class="pointer-events-none absolute inset-x-0 top-0 h-full opacity-60"
+        aria-hidden="true"
+        style="background: radial-gradient(60% 50% at 85% 15%, rgba(13, 148, 136, 0.08) 0%, transparent 70%);"
+      ></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24">
+        <div class="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+          <!-- Left Editorial Column (7 cols on desktop) -->
+          <div class="lg:col-span-7">
+            <!-- Credential Badge -->
+            <div class="inline-flex max-w-full items-center gap-2.5 rounded-full border border-tealaccent/30 bg-tealaccent-wash px-4 py-2 text-xs sm:text-sm font-semibold tracking-wide text-tealaccent-dark shadow-sm">
+              <span class="h-2 w-2 shrink-0 rounded-full bg-tealaccent" aria-hidden="true"></span>
+              <span>Triple Board-Certified: Internal Medicine &bull; Hematology &bull; Medical Oncology</span>
+            </div>
+
+            <!-- Primary Headline (Single H1) -->
+            <h1 class="mt-6 font-display text-3xl font-semibold leading-[1.15] tracking-tight text-slatebrand sm:text-5xl lg:text-[3.35rem]">
+              Clear, Evidence-Based Medicine—Explained Without the Jargon
+            </h1>
+
+            <!-- Subheadline -->
+            <p class="mt-6 max-w-2xl text-base leading-relaxed text-slatebrand-muted sm:text-lg sm:leading-relaxed">
+              Translating complex oncology, hematology, and healthcare topics into accessible education for patients, students, and audiences.
+            </p>
+
+            <!-- Primary & Secondary CTAs -->
+            <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:items-center sm:gap-4">
+              <a
+                href="#contact"
+                class="weighted-btn inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-slatebrand px-7 py-3.5 text-sm sm:text-base font-semibold text-white shadow-editorial hover:bg-tealaccent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent focus-visible:ring-offset-2"
+              >
+                <span>Speaking, Media &amp; Inquiries</span>
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                  <path
+                    fill-rule="evenodd"
+                    d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                    clip-rule="evenodd"
+                  />
+                </svg>
+              </a>
+
+              <a
+                href="#topics"
+                class="weighted-btn inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-slatebrand/20 bg-white px-7 py-3.5 text-sm sm:text-base font-semibold text-slatebrand shadow-card hover:border-tealaccent hover:text-tealaccent-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent focus-visible:ring-offset-2"
+              >
+                <span>Explore Featured Topics</span>
+              </a>
+            </div>
+
+            <!-- Quiet Editorial Metadata Strip -->
+            <dl class="mt-10 grid grid-cols-1 gap-4 border-t border-alabaster-border pt-7 sm:grid-cols-3 sm:gap-6">
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-slatebrand-soft">
+                  Clinical Focus
+                </dt>
+                <dd class="mt-1 text-sm font-semibold text-slatebrand">
+                  Hematology &amp; Medical Oncology
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-slatebrand-soft">
+                  Public Education
+                </dt>
+                <dd class="mt-1 text-sm font-semibold text-slatebrand">
+                  <a
+                    href="https://www.instagram.com/dr.t_explains/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="underline decoration-tealaccent/50 underline-offset-4 hover:text-tealaccent-dark"
+                  >
+                    @dr.t_explains
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt class="text-xs font-semibold uppercase tracking-wider text-slatebrand-soft">
+                  Collaborations
+                </dt>
+                <dd class="mt-1 text-sm font-semibold text-slatebrand">
+                  Keynotes, Media &amp; Health Literacy
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- Right Portrait Card (5 cols on desktop) -->
+          <div class="lg:col-span-5">
+            <div class="relative mx-auto max-w-md lg:max-w-none">
+              <!-- Crisp White Editorial Frame -->
+              <div class="relative overflow-hidden rounded-3xl border border-alabaster-border bg-white p-3 shadow-editorial">
+                <!-- Portrait Container with id="doctor-headshot" <img> + graceful fallback styling -->
+                <div
+                  class="portrait-backdrop relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-slatebrand/10 flex flex-col justify-between"
+                >
+                  <!-- Subtle Top Editorial Bar inside Portrait Card -->
+                  <div class="relative z-10 flex items-center justify-between px-5 pt-5">
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slatebrand shadow-sm backdrop-blur-sm">
+                      <span class="h-1.5 w-1.5 rounded-full bg-tealaccent"></span>
+                      MD &bull; Physician Educator
+                    </span>
+                    <span class="text-xs font-medium tracking-wider text-slatebrand-muted">
+                      @dr.t_explains
+                    </span>
+                  </div>
+
+                  <!-- Editorial Portrait Image (inline SVG data URI: zero external dependencies) with graceful fallback -->
+                  <div class="relative z-10 flex flex-1 items-end justify-center px-6 pt-3 overflow-hidden">
+                    <img
+                      id="doctor-headshot"
+                      src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20360%20400'%3E%3Cdefs%3E%3ClinearGradient%20id%3D'coatGrad'%20x1%3D'0'%20y1%3D'0'%20x2%3D'0'%20y2%3D'1'%3E%3Cstop%20offset%3D'0%25'%20stop-color%3D'%23FFFFFF'%2F%3E%3Cstop%20offset%3D'100%25'%20stop-color%3D'%23EEF2F6'%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D'navyLapel'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0%25'%20stop-color%3D'%231E293B'%2F%3E%3Cstop%20offset%3D'100%25'%20stop-color%3D'%230F172A'%2F%3E%3C%2FlinearGradient%3E%3ClinearGradient%20id%3D'tealAccentGrad'%20x1%3D'0'%20y1%3D'0'%20x2%3D'1'%20y2%3D'1'%3E%3Cstop%20offset%3D'0%25'%20stop-color%3D'%230D9488'%2F%3E%3Cstop%20offset%3D'100%25'%20stop-color%3D'%230F766E'%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%3Ccircle%20cx%3D'180'%20cy%3D'150'%20r%3D'118'%20fill%3D'%230D9488'%20fill-opacity%3D'0.08'%2F%3E%3Ccircle%20cx%3D'180'%20cy%3D'150'%20r%3D'92'%20fill%3D'%23FFFFFF'%20fill-opacity%3D'0.72'%2F%3E%3Cpath%20d%3D'M126%20146%20C122%2095%2C%20146%2066%2C%20180%2066%20C214%2066%2C%20238%2095%2C%20234%20146%20C234%20176%2C%20224%20198%2C%20212%20204%20L148%20204%20C136%20198%2C%20126%20176%2C%20126%20146%20Z'%20fill%3D'%231E293B'%2F%3E%3Crect%20x%3D'163'%20y%3D'182'%20width%3D'34'%20height%3D'44'%20rx%3D'14'%20fill%3D'%23E8C6B0'%2F%3E%3Cpath%20d%3D'M140%20134%20C140%20100%2C%20158%2084%2C%20180%2084%20C202%2084%2C%20220%20100%2C%20220%20134%20C220%20166%2C%20202%20192%2C%20180%20192%20C158%20192%2C%20140%20166%2C%20140%20134%20Z'%20fill%3D'%23F1D4C2'%2F%3E%3Cpath%20d%3D'M138%20134%20C140%20100%2C%20162%2084%2C%20184%2084%20C205%2084%2C%20222%20102%2C%20222%20132%20C214%20114%2C%20198%20104%2C%20180%20104%20C162%20104%2C%20147%20115%2C%20138%20134%20Z'%20fill%3D'%231E293B'%2F%3E%3Cpath%20d%3D'M158%20134%20Q165%20130%20172%20134'%20fill%3D'none'%20stroke%3D'%231E293B'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%2F%3E%3Cpath%20d%3D'M188%20134%20Q195%20130%20202%20134'%20fill%3D'none'%20stroke%3D'%231E293B'%20stroke-width%3D'2.2'%20stroke-linecap%3D'round'%2F%3E%3Cpath%20d%3D'M170%20162%20Q180%20169%20190%20162'%20fill%3D'none'%20stroke%3D'%238C5A4C'%20stroke-width%3D'2.4'%20stroke-linecap%3D'round'%2F%3E%3Cpath%20d%3D'M130%20232%20L180%20218%20L230%20232%20L245%20360%20L115%20360%20Z'%20fill%3D'url(%23tealAccentGrad)'%2F%3E%3Cpath%20d%3D'M68%20380%20C74%20282%2C%20108%20232%2C%20146%20218%20L180%20296%20L214%20218%20C252%20232%2C%20286%20282%2C%20292%20380%20Z'%20fill%3D'url(%23coatGrad)'%20stroke%3D'%23CBD5E1'%20stroke-width%3D'2'%2F%3E%3Cpath%20d%3D'M146%20218%20L180%20296%20L158%20296%20L132%20246%20Z'%20fill%3D'%23E2E8F0'%2F%3E%3Cpath%20d%3D'M214%20218%20L180%20296%20L202%20296%20L228%20246%20Z'%20fill%3D'%23E2E8F0'%2F%3E%3Cpath%20d%3D'M142%20222%20C132%20258%2C%20136%20306%2C%20166%20322%20C194%20336%2C%20224%20308%2C%20220%20222'%20fill%3D'none'%20stroke%3D'url(%23navyLapel)'%20stroke-width%3D'6.5'%20stroke-linecap%3D'round'%2F%3E%3Ccircle%20cx%3D'212'%20cy%3D'316'%20r%3D'12'%20fill%3D'%231E293B'%20stroke%3D'%230D9488'%20stroke-width%3D'3'%2F%3E%3Ccircle%20cx%3D'212'%20cy%3D'316'%20r%3D'4'%20fill%3D'%23FAF9F6'%2F%3E%3Crect%20x%3D'220'%20y%3D'278'%20width%3D'28'%20height%3D'36'%20rx%3D'4'%20fill%3D'%23FFFFFF'%20stroke%3D'%2394A3B8'%20stroke-width%3D'1.5'%2F%3E%3Crect%20x%3D'225'%20y%3D'285'%20width%3D'18'%20height%3D'4'%20rx%3D'2'%20fill%3D'%230D9488'%2F%3E%3Crect%20x%3D'225'%20y%3D'294'%20width%3D'14'%20height%3D'3'%20rx%3D'1.5'%20fill%3D'%23CBD5E1'%2F%3E%3C%2Fsvg%3E"
+                      alt="Dr. Lina Todorova, Triple Board-Certified Physician"
+                      width="360"
+                      height="400"
+                      class="h-full max-h-[340px] w-auto object-contain select-none"
+                    />
+                    <!-- Graceful fallback monogram if headshot image fails to load -->
+                    <div
+                      id="doctor-headshot-fallback"
+                      class="hidden h-full w-full flex-col items-center justify-center text-center px-6 py-10"
+                      aria-hidden="true"
+                    >
+                      <div class="flex h-24 w-24 items-center justify-center rounded-full border-2 border-tealaccent/30 bg-white font-display text-3xl font-semibold text-slatebrand shadow-card">
+                        LT
+                      </div>
+                      <p class="mt-4 font-display text-xl font-semibold text-slatebrand">
+                        Dr. Lina Todorova, MD
+                      </p>
+                      <p class="mt-1 text-xs font-semibold uppercase tracking-widest text-tealaccent-dark">
+                        Triple Board-Certified Physician
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Bottom Caption Band Inside Frame -->
+                  <div class="relative z-10 border-t border-slatebrand/10 bg-white/90 px-5 py-4 backdrop-blur-sm">
+                    <p class="font-display text-lg font-semibold text-slatebrand">
+                      Dr. Lina Todorova, MD
+                    </p>
+                    <p class="mt-0.5 text-xs font-medium text-slatebrand-muted">
+                      Internal Medicine &bull; Hematology &bull; Medical Oncology
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Floating Credential Pill -->
+              <div
+                class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-left-5 z-20 inline-flex w-full sm:w-auto items-center justify-center sm:justify-start gap-2.5 rounded-2xl border border-slatebrand/10 bg-slatebrand px-4 py-3 text-white shadow-pill"
+              >
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-tealaccent text-white" aria-hidden="true">
+                  <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                    <path
+                      fill-rule="evenodd"
+                      d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </span>
+                <span class="text-xs sm:text-sm font-semibold tracking-wide">
+                  3x Board-Certified MD &bull; Medical Educator
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Credentials & About Section -->
+    <section id="about" class="py-14 sm:py-20 lg:py-24 bg-white border-b border-alabaster-border">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16 items-start">
+          <!-- Left Editorial Statement (5 cols) -->
+          <div class="lg:col-span-5 reveal-item">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-tealaccent-dark">
+              Credentials &amp; Mission
+            </p>
+            <h2 class="mt-3 font-display text-2xl font-semibold leading-tight text-slatebrand sm:text-4xl">
+              Bridging clinical rigor and everyday understanding
+            </h2>
+            <p class="mt-5 text-base leading-relaxed text-slatebrand-muted">
+              Patients and trainees rarely struggle because they lack curiosity—they struggle because medical communication is often buried behind dense terminology, fragmented studies, and viral misinformation.
+            </p>
+            <p class="mt-4 text-base leading-relaxed text-slatebrand-muted">
+              As a triple board-certified physician, Dr. Lina Todorova combines active clinical perspective in internal medicine, hematology, and oncology with clear, structured teaching designed to empower informed conversations.
+            </p>
+          </div>
+
+          <!-- Right 3-Pillar Board Certification & Mission Cards (7 cols) -->
+          <div class="lg:col-span-7 space-y-4 reveal-item">
+            <div class="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <!-- Board 1 -->
+              <article class="rounded-2xl border border-alabaster-border bg-alabaster p-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-tealaccent-wash text-tealaccent-dark" aria-hidden="true">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4.26 10.147a60.438 60.438 0 0 0-.491 6.347A48.62 48.62 0 0 1 12 20.904a48.62 48.62 0 0 1 8.232-4.41 60.46 60.46 0 0 0-.491-6.347m-15.482 0a50.636 50.636 0 0 0-2.658-.813A59.906 59.906 0 0 1 12 3.493a59.903 59.903 0 0 1 10.399 5.84c-.896.248-1.783.52-2.658.814m-15.482 0A50.717 50.717 0 0 1 12 13.489a50.702 50.702 0 0 1 7.74-3.342M6.75 15a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm0 0v-3.675A55.378 55.378 0 0 1 12 8.443m-7.007 11.55A5.981 5.981 0 0 0 6.75 15.75v-1.5" />
+                  </svg>
+                </div>
+                <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-tealaccent-dark">
+                  Board Certification I
+                </p>
+                <h3 class="mt-1 font-display text-lg font-semibold text-slatebrand">
+                  Internal Medicine
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slatebrand-muted">
+                  Foundational diagnostic reasoning across complex, multisystem adult care.
+                </p>
+              </article>
+
+              <!-- Board 2 -->
+              <article class="rounded-2xl border border-alabaster-border bg-alabaster p-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-tealaccent-wash text-tealaccent-dark" aria-hidden="true">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0 1 12 15a9.065 9.065 0 0 0-6.23-.693L5 14.5m14.8.8 1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0 1 12 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
+                  </svg>
+                </div>
+                <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-tealaccent-dark">
+                  Board Certification II
+                </p>
+                <h3 class="mt-1 font-display text-lg font-semibold text-slatebrand">
+                  Hematology
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slatebrand-muted">
+                  Translating blood disorders, coagulation, and marrow science into clear insights.
+                </p>
+              </article>
+
+              <!-- Board 3 -->
+              <article class="rounded-2xl border border-alabaster-border bg-alabaster p-5">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-tealaccent-wash text-tealaccent-dark" aria-hidden="true">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12Z" />
+                  </svg>
+                </div>
+                <p class="mt-4 text-xs font-semibold uppercase tracking-wider text-tealaccent-dark">
+                  Board Certification III
+                </p>
+                <h3 class="mt-1 font-display text-lg font-semibold text-slatebrand">
+                  Medical Oncology
+                </h3>
+                <p class="mt-2 text-sm leading-relaxed text-slatebrand-muted">
+                  Demystifying cancer biology, clinical trials, and modern targeted therapies.
+                </p>
+              </article>
+            </div>
+
+            <!-- Mission Callout Banner -->
+            <div class="rounded-2xl border border-slatebrand/15 bg-slatebrand p-6 sm:p-7 text-white">
+              <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p class="text-xs font-semibold uppercase tracking-widest text-tealaccent-light">
+                    Educational Philosophy
+                  </p>
+                  <p class="mt-2 font-display text-lg sm:text-xl font-medium leading-snug text-white">
+                    “Accuracy and empathy belong together—evidence-based medicine should be understandable to everyone it affects.”
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Topics & Educational Reels Hub -->
+    <section id="topics" class="py-14 sm:py-20 lg:py-28 bg-alabaster border-b border-alabaster-border">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between reveal-item">
+          <div class="max-w-2xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-tealaccent-dark">
+              Featured Topics &amp; Educational Reels Hub
+            </p>
+            <h2 class="mt-3 font-display text-2xl font-semibold leading-tight text-slatebrand sm:text-4xl">
+              Core educational series from @dr.t_explains
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-slatebrand-muted">
+              Select any topic below to explore key takeaways, recurring themes, and direct reels on Instagram.
+            </p>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button
+              id="toggle-all-topics"
+              type="button"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slatebrand/20 bg-white px-4 py-2 text-xs sm:text-sm font-semibold text-slatebrand hover:border-tealaccent hover:text-tealaccent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+            >
+              Expand All Topics
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Expandable / Clickable Resource Cards -->
+        <div class="mt-10 grid grid-cols-1 gap-6 lg:grid-cols-3 lg:items-start">
+          <!-- Topic Card 1 -->
+          <article
+            class="topic-card weighted-card rounded-2xl border border-alabaster-border bg-white shadow-card overflow-hidden reveal-item"
+            data-expanded="true"
+          >
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center rounded-full bg-tealaccent-wash px-3 py-1 text-xs font-semibold text-tealaccent-dark">
+                  Series 01 &bull; Clinical Science
+                </span>
+                <button
+                  type="button"
+                  class="topic-toggle inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-alabaster-border bg-alabaster text-slatebrand hover:border-tealaccent hover:text-tealaccent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+                  aria-expanded="true"
+                  aria-controls="topic-panel-1"
+                  aria-label="Toggle details for Oncology and Evidence-Based Myths"
+                >
+                  <svg class="topic-chevron h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="topic-trigger mt-4 w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent rounded-lg"
+                aria-expanded="true"
+                aria-controls="topic-panel-1"
+              >
+                <h3 class="font-display text-xl sm:text-2xl font-semibold leading-snug text-slatebrand">
+                  Oncology &amp; Evidence-Based Myths
+                </h3>
+                <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slatebrand-muted">
+                  Separating clinical science from viral misinformation—giving patients and families clear context without fear-based clickbait.
+                </p>
+              </button>
+
+              <!-- Expandable Detail Panel -->
+              <div id="topic-panel-1" class="topic-panel">
+                <div class="topic-panel-inner">
+                  <div class="mt-5 border-t border-alabaster-border pt-5 space-y-3">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slatebrand-soft">
+                      Inside This Series
+                    </p>
+                    <ul class="space-y-2 text-sm text-slatebrand-muted">
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tealaccent" aria-hidden="true"></span>
+                        <span>Fact-checking trending cancer claims against peer-reviewed oncology trials.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tealaccent" aria-hidden="true"></span>
+                        <span>Breaking down screening guidelines, labs, and staging terminology.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tealaccent" aria-hidden="true"></span>
+                        <span>How to evaluate health headlines with clinical skepticism.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-alabaster-border/80">
+                <a
+                  href="https://www.instagram.com/dr.t_explains/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="weighted-btn inline-flex min-h-[44px] w-full items-center justify-between rounded-xl bg-alabaster px-4 py-2.5 text-sm font-semibold text-slatebrand border border-alabaster-border hover:border-tealaccent hover:bg-tealaccent-wash hover:text-tealaccent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+                >
+                  <span>Watch on @dr.t_explains</span>
+                  <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Topic Card 2 -->
+          <article
+            class="topic-card weighted-card rounded-2xl border border-alabaster-border bg-white shadow-card overflow-hidden reveal-item"
+            data-expanded="false"
+          >
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center rounded-full bg-tealaccent-wash px-3 py-1 text-xs font-semibold text-tealaccent-dark">
+                  Series 02 &bull; Innovation
+                </span>
+                <button
+                  type="button"
+                  class="topic-toggle inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-alabaster-border bg-alabaster text-slatebrand hover:border-tealaccent hover:text-tealaccent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+                  aria-expanded="false"
+                  aria-controls="topic-panel-2"
+                  aria-label="Toggle details for The Future of Healthcare and Medical AI"
+                >
+                  <svg class="topic-chevron h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="topic-trigger mt-4 w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent rounded-lg"
+                aria-expanded="false"
+                aria-controls="topic-panel-2"
+              >
+                <h3 class="font-display text-xl sm:text-2xl font-semibold leading-snug text-slatebrand">
+                  The Future of Healthcare &amp; Medical AI
+                </h3>
+                <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slatebrand-muted">
+                  How technology, diagnostics, and robotics are changing clinical care—where innovation helps and where human judgment remains irreplaceable.
+                </p>
+              </button>
+
+              <!-- Expandable Detail Panel -->
+              <div id="topic-panel-2" class="topic-panel">
+                <div class="topic-panel-inner">
+                  <div class="mt-5 border-t border-alabaster-border pt-5 space-y-3">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slatebrand-soft">
+                      Inside This Series
+                    </p>
+                    <ul class="space-y-2 text-sm text-slatebrand-muted">
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tealaccent" aria-hidden="true"></span>
+                        <span>Real-world applications of AI in radiology, pathology, and oncology workflows.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tealaccent" aria-hidden="true"></span>
+                        <span>Robotics, precision medicine, and clinical decision-support tools explained simply.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tealaccent" aria-hidden="true"></span>
+                        <span>Balancing technological speed with patient safety and ethics.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-alabaster-border/80">
+                <a
+                  href="https://www.instagram.com/dr.t_explains/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="weighted-btn inline-flex min-h-[44px] w-full items-center justify-between rounded-xl bg-alabaster px-4 py-2.5 text-sm font-semibold text-slatebrand border border-alabaster-border hover:border-tealaccent hover:bg-tealaccent-wash hover:text-tealaccent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+                >
+                  <span>Watch on @dr.t_explains</span>
+                  <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Topic Card 3 -->
+          <article
+            class="topic-card weighted-card rounded-2xl border border-alabaster-border bg-white shadow-card overflow-hidden reveal-item"
+            data-expanded="false"
+          >
+            <div class="p-6 sm:p-7">
+              <div class="flex items-center justify-between gap-3">
+                <span class="inline-flex items-center rounded-full bg-tealaccent-wash px-3 py-1 text-xs font-semibold text-tealaccent-dark">
+                  Series 03 &bull; Training &amp; Perspective
+                </span>
+                <button
+                  type="button"
+                  class="topic-toggle inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-alabaster-border bg-alabaster text-slatebrand hover:border-tealaccent hover:text-tealaccent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+                  aria-expanded="false"
+                  aria-controls="topic-panel-3"
+                  aria-label="Toggle details for Life in Medicine and Medical Training"
+                >
+                  <svg class="topic-chevron h-5 w-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                    <path
+                      fill-rule="evenodd"
+                      d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z"
+                      clip-rule="evenodd"
+                    />
+                  </svg>
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="topic-trigger mt-4 w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent rounded-lg"
+                aria-expanded="false"
+                aria-controls="topic-panel-3"
+              >
+                <h3 class="font-display text-xl sm:text-2xl font-semibold leading-snug text-slatebrand">
+                  Life in Medicine &amp; Medical Training
+                </h3>
+                <p class="mt-2.5 text-sm sm:text-base leading-relaxed text-slatebrand-muted">
+                  Honest perspectives on medical school, residency, fellowship, and sustaining clarity and humanity in physician life.
+                </p>
+              </button>
+
+              <!-- Expandable Detail Panel -->
+              <div id="topic-panel-3" class="topic-panel">
+                <div class="topic-panel-inner">
+                  <div class="mt-5 border-t border-alabaster-border pt-5 space-y-3">
+                    <p class="text-xs font-semibold uppercase tracking-wider text-slatebrand-soft">
+                      Inside This Series
+                    </p>
+                    <ul class="space-y-2 text-sm text-slatebrand-muted">
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tealaccent" aria-hidden="true"></span>
+                        <span>Navigating residency, subspecialty fellowship, and board preparation.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tealaccent" aria-hidden="true"></span>
+                        <span>Communicating difficult diagnoses with steadiness and compassion.</span>
+                      </li>
+                      <li class="flex items-start gap-2.5">
+                        <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-tealaccent" aria-hidden="true"></span>
+                        <span>Candid reflections for pre-meds, medical students, and early-career clinicians.</span>
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-alabaster-border/80">
+                <a
+                  href="https://www.instagram.com/dr.t_explains/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="weighted-btn inline-flex min-h-[44px] w-full items-center justify-between rounded-xl bg-alabaster px-4 py-2.5 text-sm font-semibold text-slatebrand border border-alabaster-border hover:border-tealaccent hover:bg-tealaccent-wash hover:text-tealaccent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+                >
+                  <span>Watch on @dr.t_explains</span>
+                  <svg class="h-4 w-4 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Collaboration & Speaking Grid -->
+    <section id="collaborations" class="py-14 sm:py-20 lg:py-28 bg-white border-b border-alabaster-border">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl reveal-item">
+          <p class="text-xs font-semibold uppercase tracking-[0.16em] text-tealaccent-dark">
+            Collaboration &amp; Speaking
+          </p>
+          <h2 class="mt-3 font-display text-2xl font-semibold leading-tight text-slatebrand sm:text-4xl">
+            Partnering with media, institutions, and health educators
+          </h2>
+          <p class="mt-3 text-base leading-relaxed text-slatebrand-muted">
+            Available for structured educational engagements that translate oncology, hematology, and health innovation for broad and academic audiences.
+          </p>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Card 1: Podcasts & Media -->
+          <article class="weighted-card flex flex-col justify-between rounded-2xl border border-alabaster-border bg-alabaster p-6 sm:p-7 reveal-item">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slatebrand text-white" aria-hidden="true">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 18.75a6 6 0 0 0 6-6v-1.5m-6 7.5a6 6 0 0 1-6-6v-1.5m6 7.5v3.75m-3.75 0h7.5M12 15.75a3 3 0 0 1-3-3V4.5a3 3 0 1 1 6 0v8.25a3 3 0 0 1-3 3Z" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold text-slatebrand">
+                Medical &amp; Health Podcasts / Media Commentary
+              </h3>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-slatebrand-muted">
+                Clear, measured physician perspective on breaking oncology research, public health literacy, and medical misconceptions for podcasts, broadcast, and editorial outlets.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-alabaster-border">
+              <button
+                type="button"
+                data-inquiry-preset="Media/Podcast"
+                class="preset-inquiry-btn inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-tealaccent-dark hover:text-slatebrand focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent rounded-lg px-1"
+              >
+                <span>Request media commentary</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Keynote Speaking -->
+          <article class="weighted-card flex flex-col justify-between rounded-2xl border border-alabaster-border bg-alabaster p-6 sm:p-7 reveal-item">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slatebrand text-white" aria-hidden="true">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h2.25M3.75 3h-1.5m1.5 0h16.5m0 0h1.5m-1.5 0v11.25A2.25 2.25 0 0 1 18 16.5h-2.25m-7.5 0h7.5m-7.5 0-1 3m8.5-3 1 3m0 0 .5 1.5m-.5-1.5h-9.5m0 0-.5 1.5m.75-9 3-3 2.148 2.148A12.061 12.061 0 0 1 16.5 7.605" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold text-slatebrand">
+                Keynote Speaking &amp; Academic Panels
+              </h3>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-slatebrand-muted">
+                Engaging talks for universities, medical conferences, and healthcare summits on science communication, AI in clinical workflows, and physician training.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-alabaster-border">
+              <button
+                type="button"
+                data-inquiry-preset="Speaking"
+                class="preset-inquiry-btn inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-tealaccent-dark hover:text-slatebrand focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent rounded-lg px-1"
+              >
+                <span>Inquire about speaking</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3: Health Literacy -->
+          <article class="weighted-card flex flex-col justify-between rounded-2xl border border-alabaster-border bg-alabaster p-6 sm:p-7 reveal-item">
+            <div>
+              <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-slatebrand text-white" aria-hidden="true">
+                <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 0 0 6 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 0 1 6 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 0 1 6-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0 0 18 18a8.967 8.967 0 0 0-6 2.292m0-14.25v14.25" />
+                </svg>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-semibold text-slatebrand">
+                Health Literacy &amp; Educational Partnerships
+              </h3>
+              <p class="mt-3 text-sm sm:text-base leading-relaxed text-slatebrand-muted">
+                Evidence-aligned educational campaigns, patient-facing curriculum guidance, and trusted clinical clarity for mission-driven health organizations.
+              </p>
+            </div>
+            <div class="mt-6 pt-4 border-t border-alabaster-border">
+              <button
+                type="button"
+                data-inquiry-preset="Brand Education"
+                class="preset-inquiry-btn inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-tealaccent-dark hover:text-slatebrand focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent rounded-lg px-1"
+              >
+                <span>Explore educational partnership</span>
+                <span aria-hidden="true">&rarr;</span>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Media Inquiry Form -->
+    <section id="contact" class="py-14 sm:py-20 lg:py-28 bg-alabaster">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14 items-start">
+          <!-- Left Context Column (5 cols) -->
+          <div class="lg:col-span-5 reveal-item">
+            <p class="text-xs font-semibold uppercase tracking-[0.16em] text-tealaccent-dark">
+              Speaking, Media &amp; Inquiries
+            </p>
+            <h2 class="mt-3 font-display text-2xl font-semibold leading-tight text-slatebrand sm:text-4xl">
+              Start a conversation
+            </h2>
+            <p class="mt-4 text-base leading-relaxed text-slatebrand-muted">
+              For podcast invitations, keynote speaking, academic panels, or health literacy collaborations, share your details using the inquiry form.
+            </p>
+
+            <div class="mt-8 rounded-2xl border border-alabaster-border bg-white p-6 shadow-card space-y-4">
+              <div class="flex items-start gap-3.5">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-tealaccent-wash text-tealaccent-dark" aria-hidden="true">
+                  <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z" />
+                  </svg>
+                </span>
+                <div>
+                  <h3 class="text-sm font-semibold text-slatebrand">
+                    Scope of Inquiries
+                  </h3>
+                  <p class="mt-1 text-sm leading-relaxed text-slatebrand-muted">
+                    Please note that this form is for media, speaking, and educational inquiries only. Personal medical questions or patient care requests cannot be answered through this channel.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Form Card (7 cols) -->
+          <div class="lg:col-span-7 reveal-item">
+            <div class="rounded-3xl border border-alabaster-border bg-white p-6 sm:p-9 shadow-editorial">
+              <form id="inquiry-form" novalidate class="space-y-5">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                  <!-- Name -->
+                  <div>
+                    <label for="inquiry-name" class="block text-sm font-semibold text-slatebrand">
+                      Name <span class="text-tealaccent-dark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="inquiry-name"
+                      name="name"
+                      type="text"
+                      required
+                      autocomplete="name"
+                      placeholder="Your full name"
+                      class="mt-2 block min-h-[48px] w-full rounded-xl border border-alabaster-border bg-alabaster/60 px-4 py-3 text-base text-slatebrand placeholder:text-slatebrand-soft/70 focus:border-tealaccent focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealaccent/25"
+                    />
+                    <p id="error-name" class="mt-1.5 hidden text-xs font-medium text-rose-700"></p>
+                  </div>
+
+                  <!-- Organization / Outlet -->
+                  <div>
+                    <label for="inquiry-org" class="block text-sm font-semibold text-slatebrand">
+                      Organization / Outlet <span class="text-tealaccent-dark" aria-hidden="true">*</span>
+                    </label>
+                    <input
+                      id="inquiry-org"
+                      name="organization"
+                      type="text"
+                      required
+                      autocomplete="organization"
+                      placeholder="Podcast, university, publication, or brand"
+                      class="mt-2 block min-h-[48px] w-full rounded-xl border border-alabaster-border bg-alabaster/60 px-4 py-3 text-base text-slatebrand placeholder:text-slatebrand-soft/70 focus:border-tealaccent focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealaccent/25"
+                    />
+                    <p id="error-org" class="mt-1.5 hidden text-xs font-medium text-rose-700"></p>
+                  </div>
+                </div>
+
+                <!-- Inquiry Type -->
+                <div>
+                  <label for="inquiry-type" class="block text-sm font-semibold text-slatebrand">
+                    Inquiry Type <span class="text-tealaccent-dark" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    id="inquiry-type"
+                    name="inquiryType"
+                    required
+                    class="mt-2 block min-h-[48px] w-full rounded-xl border border-alabaster-border bg-alabaster/60 px-4 py-3 text-base text-slatebrand focus:border-tealaccent focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealaccent/25"
+                  >
+                    <option value="Media/Podcast">Media/Podcast</option>
+                    <option value="Speaking">Speaking</option>
+                    <option value="Brand Education">Brand Education</option>
+                    <option value="General">General</option>
+                  </select>
+                </div>
+
+                <!-- Message -->
+                <div>
+                  <label for="inquiry-message" class="block text-sm font-semibold text-slatebrand">
+                    Message <span class="text-tealaccent-dark" aria-hidden="true">*</span>
+                  </label>
+                  <textarea
+                    id="inquiry-message"
+                    name="message"
+                    rows="4"
+                    required
+                    placeholder="Share your topic, audience, timeline, or event details..."
+                    class="mt-2 block w-full rounded-xl border border-alabaster-border bg-alabaster/60 px-4 py-3 text-base text-slatebrand placeholder:text-slatebrand-soft/70 focus:border-tealaccent focus:bg-white focus:outline-none focus:ring-2 focus:ring-tealaccent/25"
+                  ></textarea>
+                  <p id="error-message" class="mt-1.5 hidden text-xs font-medium text-rose-700"></p>
+                </div>
+
+                <!-- Submit CTA -->
+                <div class="pt-2">
+                  <button
+                    type="submit"
+                    class="weighted-btn inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-tealaccent px-8 py-3.5 text-base font-semibold text-white shadow-sm hover:bg-tealaccent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent focus-visible:ring-offset-2"
+                  >
+                    <span>Send Inquiry</span>
+                    <svg class="h-4 w-4 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                      <path
+                        fill-rule="evenodd"
+                        d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </button>
+                </div>
+              </form>
+
+              <!-- Instant On-Page Confirmation Panel -->
+              <div
+                id="inquiry-confirmation"
+                class="hidden rounded-2xl border border-tealaccent/30 bg-tealaccent-wash p-6 sm:p-7"
+                role="status"
+                aria-live="polite"
+              >
+                <div class="flex items-start gap-3.5">
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-tealaccent text-white" aria-hidden="true">
+                    <svg class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                      <path
+                        fill-rule="evenodd"
+                        d="M16.704 4.153a.75.75 0 01.143 1.052l-8 10.5a.75.75 0 01-1.127.075l-4.5-4.5a.75.75 0 011.06-1.06l3.894 3.893 7.48-9.817a.75.75 0 011.05-.143z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </span>
+                  <div class="flex-1">
+                    <h3 class="font-display text-xl font-semibold text-slatebrand">
+                      Inquiry Received
+                    </h3>
+                    <p class="mt-1.5 text-sm leading-relaxed text-slatebrand-muted">
+                      Thank you, <span id="confirm-name" class="font-semibold text-slatebrand"></span>. Your <span id="confirm-type" class="font-semibold text-tealaccent-dark"></span> inquiry on behalf of <span id="confirm-org" class="font-semibold text-slatebrand"></span> has been logged for review.
+                    </p>
+                    <div class="mt-4 rounded-xl border border-tealaccent/20 bg-white/80 p-4 text-sm text-slatebrand-muted">
+                      <p class="text-xs font-semibold uppercase tracking-wider text-slatebrand-soft">
+                        Summary
+                      </p>
+                      <p id="confirm-message" class="mt-1 break-words"></p>
+                    </div>
+                    <button
+                      id="reset-inquiry-btn"
+                      type="button"
+                      class="mt-5 inline-flex min-h-[44px] items-center gap-2 rounded-full border border-slatebrand/20 bg-white px-5 py-2.5 text-sm font-semibold text-slatebrand hover:border-tealaccent hover:text-tealaccent-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent"
+                    >
+                      Submit Another Inquiry
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Editorial Footer with Prominent Medical Disclaimer -->
+  <footer class="bg-slatebrand text-white">
+    <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+      <!-- Prominent Medical Disclaimer Box -->
+      <div class="rounded-2xl border border-white/15 bg-slatebrand-deep/70 p-5 sm:p-6">
+        <div class="flex items-start gap-3">
+          <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-tealaccent/20 text-tealaccent-light" aria-hidden="true">
+            <svg class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+              <path
+                fill-rule="evenodd"
+                d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a.75.75 0 000 1.5h.253a.25.25 0 01.244.304l-.459 2.066A1.75 1.75 0 0010.747 15H11a.75.75 0 000-1.5h-.253a.25.25 0 01-.244-.304l.459-2.066A1.75 1.75 0 009.253 9H9z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          </span>
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-tealaccent-light">
+              Medical Disclaimer
+            </p>
+            <p class="mt-1.5 text-sm sm:text-base font-medium leading-relaxed text-slate-100">
+              Educational content only; does not constitute medical advice or establish a doctor-patient relationship. Always consult a qualified healthcare professional regarding any medical condition or treatment decision.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom Bar -->
+      <div class="mt-10 flex flex-col gap-6 border-t border-white/15 pt-8 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <p class="font-display text-lg font-semibold text-white">
+            Dr. Lina Todorova, MD
+          </p>
+          <p class="mt-1 text-sm text-slate-300">
+            Triple Board-Certified: Internal Medicine &bull; Hematology &bull; Medical Oncology
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="https://www.instagram.com/dr.t_explains/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex min-h-[44px] items-center gap-2.5 rounded-full border border-white/20 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white hover:bg-tealaccent hover:border-tealaccent transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-tealaccent-light"
+          >
+            <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M7.75 2h8.5A5.75 5.75 0 0 1 22 7.75v8.5A5.75 5.75 0 0 1 16.25 22h-8.5A5.75 5.75 0 0 1 2 16.25v-8.5A5.75 5.75 0 0 1 7.75 2Zm0 1.5A4.25 4.25 0 0 0 3.5 7.75v8.5A4.25 4.25 0 0 0 7.75 20.5h8.5a4.25 4.25 0 0 0 4.25-4.25v-8.5A4.25 4.25 0 0 0 16.25 3.5h-8.5Zm8.95 2.55a1.1 1.1 0 1 1 0 2.2 1.1 1.1 0 0 1 0-2.2ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z" />
+            </svg>
+            <span>@dr.t_explains on Instagram</span>
+          </a>
+        </div>
+      </div>
+
+      <p class="mt-6 text-xs text-slate-400">
+        &copy; <span id="current-year"></span> Dr. Lina Todorova. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Clean Vanilla JavaScript -->
+  <script>
+    (function () {
+      'use strict';
+
+      // 1. Dynamic footer year & headshot graceful fallback
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      const headshotImg = document.getElementById('doctor-headshot');
+      const headshotFallback = document.getElementById('doctor-headshot-fallback');
+      if (headshotImg && headshotFallback) {
+        const showFallback = () => {
+          headshotImg.classList.add('hidden');
+          headshotFallback.classList.remove('hidden');
+          headshotFallback.classList.add('flex');
+        };
+        headshotImg.addEventListener('error', showFallback);
+        if (headshotImg.complete && headshotImg.naturalWidth === 0) {
+          showFallback();
+        }
+      }
+
+      // 2. Sticky header elevation on scroll
+      const header = document.getElementById('site-header');
+      const onScrollHeader = () => {
+        if (!header) return;
+        if (window.scrollY > 12) {
+          header.classList.add('shadow-card');
+        } else {
+          header.classList.remove('shadow-card');
+        }
+      };
+      window.addEventListener('scroll', onScrollHeader, { passive: true });
+      onScrollHeader();
+
+      // 3. Mobile slide-over drawer
+      const openMenuBtn = document.getElementById('mobile-menu-open');
+      const closeMenuBtn = document.getElementById('mobile-menu-close');
+      const drawer = document.getElementById('mobile-drawer');
+      const drawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+      const drawerPanel = document.getElementById('mobile-drawer-panel');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      const openDrawer = () => {
+        if (!drawer || !drawerBackdrop || !drawerPanel) return;
+        drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+        if (openMenuBtn) openMenuBtn.setAttribute('aria-expanded', 'true');
+        requestAnimationFrame(() => {
+          drawerBackdrop.classList.remove('opacity-0');
+          drawerBackdrop.classList.add('opacity-100');
+          drawerPanel.classList.remove('translate-x-full');
+          drawerPanel.classList.add('translate-x-0');
+        });
+        if (closeMenuBtn) closeMenuBtn.focus();
+      };
+
+      const closeDrawer = () => {
+        if (!drawer || !drawerBackdrop || !drawerPanel) return;
+        drawerBackdrop.classList.remove('opacity-100');
+        drawerBackdrop.classList.add('opacity-0');
+        drawerPanel.classList.remove('translate-x-0');
+        drawerPanel.classList.add('translate-x-full');
+        document.body.style.overflow = '';
+        if (openMenuBtn) {
+          openMenuBtn.setAttribute('aria-expanded', 'false');
+        }
+        window.setTimeout(() => {
+          drawer.classList.add('hidden');
+        }, 280);
+      };
+
+      if (openMenuBtn) openMenuBtn.addEventListener('click', openDrawer);
+      if (closeMenuBtn) closeMenuBtn.addEventListener('click', closeDrawer);
+      if (drawerBackdrop) drawerBackdrop.addEventListener('click', closeDrawer);
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', closeDrawer);
+      });
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && drawer && !drawer.classList.contains('hidden')) {
+          closeDrawer();
+          if (openMenuBtn) openMenuBtn.focus();
+        }
+      });
+
+      // 4. Expandable / Clickable Featured Topic Cards
+      const topicCards = Array.from(document.querySelectorAll('.topic-card'));
+      const toggleAllBtn = document.getElementById('toggle-all-topics');
+
+      const setCardExpanded = (card, expanded) => {
+        card.setAttribute('data-expanded', expanded ? 'true' : 'false');
+        card.querySelectorAll('.topic-toggle, .topic-trigger').forEach((btn) => {
+          btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+        });
+      };
+
+      const updateToggleAllLabel = () => {
+        if (!toggleAllBtn || topicCards.length === 0) return;
+        const allExpanded = topicCards.every((card) => card.getAttribute('data-expanded') === 'true');
+        toggleAllBtn.textContent = allExpanded ? 'Collapse All Topics' : 'Expand All Topics';
+      };
+
+      topicCards.forEach((card) => {
+        const triggers = card.querySelectorAll('.topic-toggle, .topic-trigger');
+        triggers.forEach((trigger) => {
+          trigger.addEventListener('click', () => {
+            const isExpanded = card.getAttribute('data-expanded') === 'true';
+            setCardExpanded(card, !isExpanded);
+            updateToggleAllLabel();
+          });
+        });
+      });
+
+      if (toggleAllBtn) {
+        toggleAllBtn.addEventListener('click', () => {
+          const allExpanded = topicCards.every((card) => card.getAttribute('data-expanded') === 'true');
+          topicCards.forEach((card) => setCardExpanded(card, !allExpanded));
+          updateToggleAllLabel();
+        });
+      }
+      updateToggleAllLabel();
+
+      // 5. Collaboration card presets -> pre-fill inquiry type & scroll to form
+      const inquirySelect = document.getElementById('inquiry-type');
+      const inquiryNameInput = document.getElementById('inquiry-name');
+      const contactSection = document.getElementById('contact');
+      const presetButtons = document.querySelectorAll('.preset-inquiry-btn');
+
+      presetButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const preset = btn.getAttribute('data-inquiry-preset');
+          if (inquirySelect && preset) {
+            inquirySelect.value = preset;
+          }
+          // If confirmation was showing, restore form so user can submit a new inquiry
+          if (inquiryForm && confirmationBox && !confirmationBox.classList.contains('hidden')) {
+            confirmationBox.classList.add('hidden');
+            inquiryForm.classList.remove('hidden');
+          }
+          if (contactSection) {
+            contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+          if (inquiryNameInput) {
+            window.setTimeout(() => inquiryNameInput.focus({ preventScroll: true }), 420);
+          }
+        });
+      });
+
+      // 6. Contact & Media Inquiry Form with instant on-page confirmation
+      const inquiryForm = document.getElementById('inquiry-form');
+      const confirmationBox = document.getElementById('inquiry-confirmation');
+      const resetInquiryBtn = document.getElementById('reset-inquiry-btn');
+
+      const nameField = document.getElementById('inquiry-name');
+      const orgField = document.getElementById('inquiry-org');
+      const messageField = document.getElementById('inquiry-message');
+
+      const nameError = document.getElementById('error-name');
+      const orgError = document.getElementById('error-org');
+      const messageError = document.getElementById('error-message');
+
+      const confirmName = document.getElementById('confirm-name');
+      const confirmType = document.getElementById('confirm-type');
+      const confirmOrg = document.getElementById('confirm-org');
+      const confirmMessage = document.getElementById('confirm-message');
+
+      const setFieldError = (field, errorEl, msg) => {
+        if (!field || !errorEl) return;
+        if (msg) {
+          errorEl.textContent = msg;
+          errorEl.classList.remove('hidden');
+          field.classList.add('border-rose-500');
+          field.setAttribute('aria-invalid', 'true');
+        } else {
+          errorEl.textContent = '';
+          errorEl.classList.add('hidden');
+          field.classList.remove('border-rose-500');
+          field.removeAttribute('aria-invalid');
+        }
+      };
+
+      [
+        [nameField, nameError],
+        [orgField, orgError],
+        [messageField, messageError]
+      ].forEach(([field, errEl]) => {
+        if (!field) return;
+        field.addEventListener('input', () => setFieldError(field, errEl, ''));
+      });
+
+      if (inquiryForm) {
+        inquiryForm.addEventListener('submit', (event) => {
+          event.preventDefault();
+
+          const nameVal = nameField ? nameField.value.trim() : '';
+          const orgVal = orgField ? orgField.value.trim() : '';
+          const typeVal = inquirySelect ? inquirySelect.value : 'General';
+          const msgVal = messageField ? messageField.value.trim() : '';
+
+          let valid = true;
+
+          if (!nameVal) {
+            setFieldError(nameField, nameError, 'Please enter your name.');
+            valid = false;
+          } else {
+            setFieldError(nameField, nameError, '');
+          }
+
+          if (!orgVal) {
+            setFieldError(orgField, orgError, 'Please enter your organization or outlet.');
+            valid = false;
+          } else {
+            setFieldError(orgField, orgError, '');
+          }
+
+          if (!msgVal || msgVal.length < 10) {
+            setFieldError(messageField, messageError, 'Please include a brief message (at least 10 characters).');
+            valid = false;
+          } else {
+            setFieldError(messageField, messageError, '');
+          }
+
+          if (!valid) {
+            const firstInvalid = inquiryForm.querySelector('[aria-invalid="true"]');
+            if (firstInvalid) firstInvalid.focus();
+            return;
+          }
+
+          if (confirmName) confirmName.textContent = nameVal;
+          if (confirmOrg) confirmOrg.textContent = orgVal;
+          if (confirmType) confirmType.textContent = typeVal;
+          if (confirmMessage) confirmMessage.textContent = msgVal;
+
+          inquiryForm.classList.add('hidden');
+          if (confirmationBox) {
+            confirmationBox.classList.remove('hidden');
+            confirmationBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
+      if (resetInquiryBtn && inquiryForm && confirmationBox) {
+        resetInquiryBtn.addEventListener('click', () => {
+          inquiryForm.reset();
+          confirmationBox.classList.add('hidden');
+          inquiryForm.classList.remove('hidden');
+          if (nameField) nameField.focus();
+        });
+      }
+
+      // 7. Progressive Scroll Reveal (IntersectionObserver with instant fallback)
+      const revealItems = document.querySelectorAll('.reveal-item');
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+        revealItems.forEach((item) => item.classList.add('is-visible'));
+      } else {
+        const observer = new IntersectionObserver(
+          (entries, obs) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1, rootMargin: '0px 0px -30px 0px' }
+        );
+        revealItems.forEach((item) => observer.observe(item));
+      }
+    })();
+  </script>
+</body>
+</html>
